@@ -1,2 +1,2 @@
 Welcome to the modules-core wiki!
-[file:blah.txt]
+[url:blah.txt|blah.txt]
