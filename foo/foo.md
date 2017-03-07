@@ -1,1 +1,1 @@
-[[blah.txt]]
+[blah.txt](blah.txt)
