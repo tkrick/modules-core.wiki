@@ -1,0 +1,2 @@
+Welcome to the modules-core wiki!
+[file:blah.txt]
