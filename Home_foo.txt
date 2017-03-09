@@ -1,0 +1,111 @@
+Tests\Npm\FunctionalTests\NpmListTests.cs:
+Test: 	EmptyFeedShouldReturnNotFound
+	- Valid use of must be empty.  Test cannot succed on any feed that has data
+
+Test: 	SearchResultVersionsShouldBeSorted
+	- I belive this was set to empty so that we wouldn't have other tests impact the results of the search.  Some times of data might work but safer to leave empty.
+
+Test: ListUpstreamPackage
+	- This test is doing a list for lodash and "@types/npm" to verify they come from upstream.  Since there are other tests that publish these packages to the feed the feed
+	  must be empty.
+
+Test: PublishPackageUpstreamNameAndListPackage
+	- Similar to ListUpstreamPackage
+
+Test: PublishPackageUpstreamName
+	- Similar to ListUpstreamPackage
+
+Note: if we pick different upstream packages for each test we could solve this requiorment however that does increase our dependancie on packages in the upstream feed.  
+I know that this was a consern when we wrote the tests.
+
+Tests\Npm\FunctionalTests\NpmPublishTests.cs:
+
+Test: CreateFeedPublishPackageAndVerifyIndexUpdated
+	- By it's name this test needs to have must be empty.  The test would need to be re-factored to not need empty.
+	  Specifically the question is, should get packages be in this tests?  If so, can we add a search term and set package name or would that invalidate this test?
+
+
+Tests\Npm\FunctionalTests\NpmUpstreamDownloadTests.cs
+Test: RedirectsToNpmPublicRegistry
+	- Because we are using the same upstream package names as are in the NpmListTests we need this to be an empty feed.
+
+
+Tests\NuGet\FunctionalTests\FlatControllerTests.cs
+Test: Flat_PushQueryAndDownloadNonAsciiNamedPackage_Success
+	- I see no reason this should be a new feed
+
+Tests\NuGet\FunctionalTests\NuGetDeleteApiTests.cs:
+Test: DeleteVersionRemovesOnlyDeletedVersion
+	- The only reason this is empty is because of the final search check that
+
+Test: DeletedVersionNotReturnedInV3
+	- I see no reason that this should be an empty feed.  My guess is copy paste error from previous test
+
+Test: DeletedVersionCannotBeRepushed
+	- I see no reason that this should be an empty feed.  My guess is copy paste error from previous test
+
+Test: GetVersionCanSpecifyDeleted
+	- I see no reason that this should be an empty feed.  My guess is copy paste error from previous test
+
+Tests\NuGet\FunctionalTests\NuGetDelistTests.cs
+Test: V2_FunctionalTestForDelist
+	- I see no reason that this should be an empty feed.  
+
+Tests\NuGet\FunctionalTests\NuGetDownloadApiTests.cs
+Test: FunctionalTestForApiDownload
+	- I see no reason that this should be an empty feed.
+
+Test: FunctionalTestForApiDownload_CannotDownloadNonpushedPackage
+	- I think the feed is empty so that we can know that the package being downloaded wasn't there.  Considering each package should be unique per test case i think we 
+	  are safe not having a new feed.
+
+Test: FunctionalTestForApiDownload_CannotDownloadDeletedPackage
+	- I see no reason that this should be an empty feed
+
+Test: FunctionalTestForApiDownload_DownloadMulitplePackagesAndVersions
+	- I see no reason that this should be an empty feed
+
+Tests\NuGet\FunctionalTests\NuGetPackageChangeTests.cs:            using (var feed = GetFeed(mustBeEmpty: true))
+Test: V2_FunctionalTestForPackageChanges
+	- I think this is set to empty because it is looking at history information.  We could re-work the test to not need an empty feed
+	but it would be a bit of work.  It is cleaner to keep it on an empty feed
+
+Test: V3_FunctionalTestForPackageChanges
+	- Same as V2 version of this test
+
+
+Tests\NuGet\FunctionalTests\NuGetRelistApiTests.cs:            using (var feed = GetFeed(mustBeEmpty: true))
+Test: FunctionalTestForApiRelist
+	- I see no reason this should be an empty feed
+
+Test: FunctionalTestForApiUnlist
+	- I see no reason that this should be an empty feed
+
+Test: FunctionalTestForApiRelist_InvalidListedValue
+	- I see no reason that this should be an empty feed
+
+Tests\NuGet\FunctionalTests\NuGetViewsTests.cs:            using (var feed = GetFeed(mustBeEmpty: true))
+Test: FunctionalTestForViews
+	- I see no reason this should be an empty feed although this should be followed up.  I am not sure what the risk is of creating views on the feed.
+
+Tests\NuGet\FunctionalTests\PushV3Tests.cs:            using (var feed = GetFeed(mustBeEmpty: true))
+
+Test: V3_CreateFeedPushPackageAndVerifyIndexUpdated
+	- Seems same as the V2_FunctionalTestForPackageChanges.  E.g. the reason this is empty is so that the GetPackages call can be verified to have 1 result 
+	without sending a search query
+
+Tests\NuGet\FunctionalTests\QueryV2Tests.cs
+Test: WhenNoFilter_AndNoPrerelease_ThenReleaseVersionsOnly
+	- Needs an empty feed
+
+Test: WhenIncludePrereleaseFalse_ThenReleaseVersionsOnly
+	- Might be reworked to not have an empty feed but would need to pass query paramiter
+
+Test: WhenIncludePrereleaseTrue_ThenAllVersions
+	- Might be reworked to not have an empty feed but would need to pass query paramiter
+
+Test: VerifyQueryForPackageDescription
+	- Might be reworked to not have an empty feed but would need to pass query paramiter
+
+Test: WhenFilterIsLatestVersion_OneVersion_DoesNotReturnAbsoluteLatest
+	- Might be reworked to not have an empty feed but would need to pass query paramiter
